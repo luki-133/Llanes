@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal policial · Procedimiento LL-0906</title>
+<meta name="claude:search" content="Portal web de un juego de misterio con acceso por usuario y contraseña. Se responde a cinco preguntas con listas desplegables, cada acierto muestra una explicación y la última revela la solución del caso. Estética de servidor policial sobre fondo crema, con sellos rojos.">
+<style>
+:root{--bg:#f6f1e4;--ink:#1b2733;--grey:#6b6f75;--line:#d9d2bd;--card:#fffdf6;--navy:#1b2733;--red:#a01f1f;--ok:#1f6b2e;--okbg:#e6f1e3}
+@media (prefers-color-scheme:dark){:root{--bg:#171c22;--ink:#e9e5d8;--grey:#9aa0a6;--line:#2c343d;--card:#1f262e;--navy:#0f1318;--okbg:#1b2d1d;--ok:#8fd19a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header.top{background:var(--navy);color:#f3eede;padding:10px 16px;font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header.top button{background:none;border:1px solid #6b7480;color:#f3eede;border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 4px;line-height:1.15}
+.sub{color:var(--grey);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+input,select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+button.btn{font:inherit;font-weight:700;background:var(--navy);color:#f3eede;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;width:100%}
+button.btn.red{background:var(--red)}
+button.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);width:auto;font-weight:600;padding:8px 12px;font-size:14px}
+button.btn:disabled{opacity:.5;cursor:default}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin:2px 0 8px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:2px 12px;font-weight:800;letter-spacing:.08em;border-radius:6px;transform:rotate(-6deg);font-size:15px}
+.steps{display:flex;gap:6px;margin:14px 0 18px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--ok)}.steps i.cur{background:var(--navy)}
+.qn{font-size:12px;letter-spacing:.1em;color:var(--grey);font-weight:700}
+.q{font-size:19px;font-weight:700;margin:4px 0 14px;line-height:1.3}
+.good{background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:12px 14px;margin:10px 0;white-space:pre-line;font-size:15px}
+.good b{color:var(--ok)}
+.hint{border-left:4px solid var(--navy);padding:8px 12px;margin:8px 0 12px;font-size:14px;color:var(--grey);background:rgba(0,0,0,.03)}
+.done{opacity:.95}
+.final{white-space:pre-line;font-size:15.5px;line-height:1.6}
+.final .big{display:block;font-weight:800;letter-spacing:.06em;margin:18px 0 6px}
+.hide{display:none}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:var(--grey)}
+</style>
+</head>
+<body>
+<header class="top"><span>POLICÍA LOCAL DE LLANES · SERVIDOR DE CASOS</span><span><span id="who">PROCEDIMIENTO LL-0906 · CONFIDENCIAL</span> <button id="out" class="hide" type="button">Salir</button></span></header>
+<main>
+<section id="login">
+  <div class="stamp">ACCESO RESTRINGIDO</div>
+  <h1 style="margin-top:14px">Portal policial</h1>
+  <div class="sub">Unidad de Casos Sin Resolver · Procedimiento LL-0906. Identifícate con las credenciales de tu tarjeta de acceso.</div>
+  <form class="card" id="f" autocomplete="off">
+    <label for="u">Usuario</label><input id="u" autocapitalize="off" autocorrect="off">
+    <label for="p">Contraseña</label><input id="p" type="password">
+    <div class="err" id="lerr"></div>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</section>
+
+<section id="home" class="hide">
+  <div class="stamp">SIN RESOLVER</div>
+  <h1 style="margin-top:14px">La última noche en Llanes</h1>
+  <div class="sub">Expediente LL-0906 · Paula Bravo Jiménez · 5-6 de septiembre de 2026</div>
+  <div class="card">
+    <p style="margin-top:0">Bienvenido, investigador. Cuando creáis que tenéis una respuesta, resolved el caso paso a paso. Son cinco preguntas, y cada una se desbloquea al acertar la anterior.</p>
+    <button class="btn red" id="start" type="button">RESOLVER EL CASO</button>
+  </div>
+  <div class="small">Recordad: el sobre sellado solo se abre al resolver la pregunta 3.</div>
+</section>
+
+<section id="game" class="hide">
+  <div class="qn">RESOLVIENDO EL CASO</div>
+  <div class="steps" id="steps"></div>
+  <div id="log"></div>
+  <div id="cur"></div>
+</section>
+</main>
+<script>
+const D={"u": "caf449f7d552252aede730a4cd3113d544200f8f8edc88c6633ea8527937e1a5", "p": "2312596ee0a40bb4eae4f7b24968fca64fa8c1e5efa8271f3aea7b80ce2f65e5", "q": [{"n": 1, "text": "¿Cómo murió Paula?", "kind": "one", "hint": "Lee el informe de autopsia y el de toxicología. Después, mira qué había en la cocina.", "after": "Eso ya lo sabemos, pero hay algo que se nos quedó en el aire: la carta anónima que llegó junto al expediente. ¿Nos echáis una mano con ella?", "options": [["pastillas", "Envenenada con somníferos machacados en su copa"], ["antipar", "Envenenada con el antiparasitario del perro en su copa"], ["limpia", "Envenenada con un producto de limpieza en su copa"], ["alergia", "Reacción alérgica a un alimento añadido a su copa"], ["jarabe", "Envenenada con la medicación digestiva de Baloo en su copa"], ["tinta", "Envenenada con tinta de rotulador permanente en su copa"], ["insect", "Envenenada con insecticida del jardín en su copa"], ["alcohol", "Intoxicación por el exceso de alcohol de sus copas"], ["ansiol", "Envenenada con ansiolíticos disueltos en su copa"], ["metanol", "Intoxicación por una ginebra adulterada en su copa"], ["quitaes", "Envenenada con quitaesmalte vertido en su copa"], ["analg", "Envenenada con analgésicos triturados en su copa"]], "hash": "37b551c04ef63dda29920188e5406d1de8ce02182745fddda757343f5e653bbb", "enc": "5QfCMU6slgqJuP0hG+f4wnAQUlJS58YDaEwlMbTJ01OlDuxGk+GA+Gvwp/w145ExJeL0D3lvH1HQbitKRzLhGU3FbARZgz5V1Ost1lHrWlG2FO60jliAjvrYrbl6Pr5BWr6LuMWS90gm6Grdca8lCioMmL+8BwMkLK9zja92oboc51hLVd1mqQCX7ZcyeE3HRu5ZaPxG0jTCSMuF3khSF3NtpAfVhUn63B6Zicmf5Ax8XHAcXebrzUOLxhmA0Ao5vdC9O0xhLAWmGeRMF5gT/HVrIRKrEw4=", "partial": {}}, {"n": 2, "text": "¿Quién nos ha enviado la carta anónima?", "kind": "one", "hint": "Compara la letra de la carta anónima con la de las tarjetas de regalo.", "after": "Bien visto. Nos queda otra cosa sin resolver: el vaso de la terraza, con esa inscripción medio borrada. ¿Sabéis de quién era?", "options": [["paula", "Paula Bravo (la víctima)"], ["alberto", "Alberto"], ["marijose", "Marijose"], ["diegoh", "Diego (hermano de Paula)"], ["maria", "María (\"Mery\")"], ["tamara", "Tamara"], ["laura", "Laura"], ["natalia", "Natalia"], ["victor", "Víctor"], ["sebas", "Sebas"], ["silvia", "Silvia"], ["diegop", "Diego (padre de Paula)"], ["rocio", "Rocío (madre de Paula)"]], "hash": "627f5ced61f25bbf0dce71f2d777c135fcd11e4de1c1b38fd88607e696f0b364", "enc": "caoXGRRoOZx636L0tOUC2FU2eCTwHEXAgxeeHYlVPpEA0wlvZwPsbyCNXE/m69t3d8QPiq7PIQKw8KSP+2s/7bNO7HxMTcgetbT9pbJXQEVj6hK3O4mT4pnQ7oMDu62cpJlw8TlMZX+/zsR2RutvIb+dtJnVhPzIV90OqOuKtFS4B+31A8fFJi7im01nTHv01qlHArN1mYg=", "partial": {}}, {"n": 3, "text": "¿De quién era el vaso que bebió Paula?", "kind": "one", "hint": "Fíjate en la inscripción borrosa del vaso de la terraza y en lo que cuenta el segundo interrogatorio.", "after": "¡Buen trabajo! Ya podéis abrir el sobre sellado. Dentro hay una carta que alguien destrozó, y nadie ha sabido decirnos quién la escribió. Os dejamos esa pregunta.", "options": [["paula", "Paula Bravo (la víctima)"], ["alberto", "Alberto"], ["marijose", "Marijose"], ["diegoh", "Diego (hermano de Paula)"], ["maria", "María (\"Mery\")"], ["tamara", "Tamara"], ["laura", "Laura"], ["natalia", "Natalia"], ["victor", "Víctor"], ["sebas", "Sebas"], ["silvia", "Silvia"], ["diegop", "Diego (padre de Paula)"], ["rocio", "Rocío (madre de Paula)"]], "hash": "7e7eea79edaa96c6c1ffec4ff57179ba9e752b82ced76f2e76eb9e6838a3c297", "enc": "hfjUjWE3nWGUZ2jBcTAe8RvD1EzTzu0biIO1X7bKGD1sC9e4YfFGbmoP1IrnvlpsvRwUCUQMuHpBg3bL3ApLngM6BlW/hYZh10CeBdUeDRve2PmjJ5LApE7Y+0d2gXiy378FPh+2qH14jnaxKR6qPsUr+7GoEfkbr99YLl3qSjexWg+k1fpG3MSHsiLb7Z1Uws1QK0lsuelJB6+mV0Y/5WT/Skg=", "partial": {}}, {"n": 4, "text": "¿Quién es el remitente de la carta hecha pedazos?", "kind": "one", "hint": "Compara la letra del discurso con las tarjetas de regalo. ¿Cuántas letras distintas hay en la hoja?", "after": "Ahora solo falta lo más importante. Con todo lo que tenéis, ¿podéis reconstruir lo que pasó esa noche? Quién, por qué y a quién iba dirigido.", "options": [["paula", "Paula Bravo (la víctima)"], ["alberto", "Alberto"], ["marijose", "Marijose"], ["diegoh", "Diego (hermano de Paula)"], ["maria", "María (\"Mery\")"], ["tamara", "Tamara"], ["laura", "Laura"], ["natalia", "Natalia"], ["victor", "Víctor"], ["sebas", "Sebas"], ["silvia", "Silvia"], ["diegop", "Diego (padre de Paula)"], ["rocio", "Rocío (madre de Paula)"], ["sebsil", "Sebas y Silvia"], ["natvic", "Natalia y Víctor"], ["padres", "Los padres de Paula"]], "hash": "fe513f59607616c619195acc9e605582c3761b117ce137bfc08acb960cdd802d", "enc": "9zsr+YyvhTJsAkt9Enled3U8EMQ0i9yeLruThxDZTWNf48SAXUzITHZhOB8Gjvb9f7HIFYde/Xz3+0a+EC+DlOtlw3+DttzsGqEun4ZEf4/E2yU3boTbnU0BANSbpJ5VypsOp1b4huvtaqoVUN5OixMxfw/d4Ow2gcvjzeaaB5VixlHKmc+69KQxj6NZq1zhpf9EOzWHIl5iXRMZFA0FSpvoGSeool2VYNwfHGPNGjZX8Fice8Gk1poafk8E7w8Ntx8n", "partial": {"sebas": "Vas bien encaminado, pero en la hoja hay más de una letra.", "silvia": "Vas bien encaminado, pero en la hoja hay más de una letra."}}, {"n": 5, "text": "Resuelve el caso: ¿quién la mató, por qué y a quién quería matar en realidad?", "kind": "three", "hint": "Combina el registro de cerraduras, lo que cuentan los perros, el chat privado y la cuenta bancaria de Silvia.", "after": "", "parts": [["¿Quién la mató?", [["albmar", "Alberto y Marijose"], ["diemar", "Diego (hermano) y María"], ["tamlau", "Tamara y Laura"], ["natvic", "Natalia y Víctor"], ["sebsil", "Sebas y Silvia"], ["padres", "Los padres de Paula (Diego y Rocío)"], ["nadie", "Nadie: fue un accidente"], ["otra", "Una persona ajena a la fiesta"], ["padres2", "Diego (hermano) en solitario"]]], ["¿Por qué?", [["tiempo", "Porque les quitaban tiempo de estar con un ser querido"], ["viaje", "Porque les estropearon el viaje que iban a regalar"], ["mudanza", "Porque no aceptaban que se fuera a vivir por su cuenta"], ["distancia", "Porque sentían que les habían dejado de lado"], ["pelea", "Porque una fuerte discusión de esa semana fue a más"], ["boda", "Porque les arrebataron el anuncio de algo muy suyo"], ["piso", "Porque envidiaban el piso que se estaban comprando"], ["perros", "Porque los perros les habían causado un grave problema"], ["intensos", "Porque no soportaban que acapararan todos los planes"], ["dinero", "Porque les debían dinero desde hacía meses"], ["secreto", "Porque temían que contaran un secreto suyo"], ["celos", "Porque tenían celos de su relación de pareja"]]], ["¿A quién quería matar en realidad?", [["paula", "A Paula"], ["albmar", "A Alberto y Marijose"], ["diemar", "A Diego (hermano) y María"], ["padres", "A los padres de Paula"], ["natvic", "A Natalia y Víctor"], ["tamlau", "A Tamara y Laura"], ["sebsil", "A Sebas y Silvia"], ["nadie", "A nadie en concreto"]]]], "hashes": ["59035724aefe51e48d1de84199d328fbb5eb31b38a2a16b701bf455aeb6b2f28", "23ffaec951c103973ce76d49f9324e2142daf25020182957332e667a91179d94", "3a2f8dafc24ae83111175ac25e67986ba546706a503684b7a6b19746afa49b72"], "enc": "UQaocjssvMyUphzfszuECyRlNF9HVOrQa2CxeAc8+AYKF9F/MzuTVE6GEbAfL3JZo/+FEURJA8MP4k5L5ZcBg0L1YbeD2q3W0WiaTHm/rVNyrWlnp2y3EjHa6PVI9ZRpKHHhU29/u9WXhnKPDtfcNftMau0sA92TwrPp/qqSfJlNCqpydHvBOdWgU6r6BsidLrFqL/cvcMFZX0dp2Zs0YEN8tSHQ1Se1X2CrOYRbOxolcCyVMmgVjLVpD4TOvpsZ/Zu4dbVOcURlkVnnUewr/KxDbt8lNIJg7YfL/ION918bCguqn6TVDlAwCDEzwwcvu1mKSbwHZ6xCbRSRX/iIPM8wFdT+Pt6KumadpbpojIZ9flzCEGHSeFpoK4izkFU1ORdcAran9uSxrDCPi9TWsaqVllkrlo3UcLLCr0aMLnoaJ7AoCbayiqSXdyuBSYVzvHaIyHHGc8w+CRMSvBpGqcUPZGhSMUettgPyCJGdbJYCyXGCubm+1iyD6lP5EFGYqCSe9T8QBCe3q88hqFAJjRDNTm8M8hyIK8jqol62powCcgQse53iI6wd8s3DZ3ciPp498+aR9Tq7rkVFN6Kq/yB4bGGr54qYMz6kH25F7yhgyWg0A5JEOY7iUSpkfo80cQwV4QGRnk52LsrsS/D5svWtXYgW1eEXmSM5vYlLBGYGKsIRtep/5OLwaToyLFdT+fFbGwY99szrGD/3P6BiomgUeSU1h3gZv51jifyX3xNcEi4hDcWxkBNxykonnSwVO3Qy8YtwWtrMZB74w2y3sEt4cS/MUsStyggcvKy9D7aHA23PWYSAEt9xo6A39YBMcbL5UYvIPFPxYJ2G4znXvCzLTMvpxpLHsL2t5UvLceqS6XuV4uuHpphpq8e6N+WRNAJPnpxnLEYYTSFSj9TolszWIkKJMFzIl0bB/EPhvauLf7Es7dtfCMYybLtd7TXEeB9oGsuw/wmGkfr9b2GbXkSrGxIu9z59evFyJ/8D7aietkWNdcmlwmUZs6koU7GuA/XvrXp2/1vSoV1TXVEHo55Tu6JudFEPXx7viPFjz3RzjkqaSD2j4SGMaZJRTI8+9bnzRuAoNeSnMRSQkqhGIqcfGkm2Bu4T6i0awrCZHDdA+7/kUzjqTE2q5ccl52eP45LBkmjZX47qf9b4lJTXy8q9+awWROwlTjWqWBrvpl5vjSM0nixGH736tYZPKdM5oR2NIDOgfdlh6MFBD8R51uZVW44a8dGd0CxAHC8U1UdMR/MNVMoLS3qyIeeryxsGtbC3usm8QzdfHamjgfzOCX/EAacFpELnTxAAJ3Aw99vfqCFsLmY6LEA2NjQ09+m1YVh05aoj4nR8MMLquT98NyI5Uuy9wFX2NorzLkixzpacTRPxg36eAX1ZedGvUcYJuZIiiqJlpOYeynKKfdOI6SY/IPUKpj4OzZgQi2ERmr+Gdj6XYQzJgrLRPQh7jxUvaLD//zXo+wDTzAC0qSIkM7kbK4kXrb5/goSs7PwFM3Cxk65/5Jsj0SkOJsyyutz/qXxuU6ad4G3L6yv8cNe+RhHnlJOI4p2Qx2dxcTEnpU0xrwdHZ0MN2wl+Lm6ZYvtZaWrFgarz1vR0bj+LMJEI6JRFexrRiY3MVZWkZFYtqx6lsjOddC5Gv8J2mofd0gmmiBdGJvvOJETlkx0uwsorJXVQH02G309NBKR3Mcbebk36GM/x9SYgGFu/49MTUg8zWofDj1PP7emhkkAbTd2uWvpPO2SIhBA/zCIfOLQxaPUeRK6m8tnTWHBGz+qw9+rgChbb9dfM+iycrYDJVvmu3Ad+NjZX5yllPlSvIIWUJJMJ72Z0G7Ffkll31eQ6uGU6LjCm6wKUHiFVOkCQJnluaxchzjL/SbccvV4/l7ovslS8FLfe9N0Odpd49EF1jZZNjqz6CDXiMCHR4FjyaoA8DFxhXYXHnXgYnHSWpSBnOXvc051aZub9bomwiPm42rCDFZBE7IqsNX//u6Q5R1A3A20jx3TjRkJzNINWGJby0dxsAmpxLFLFZLjIlBCj9MdwHbDGcZm+vXs/sGfd2zytQWy+yPw9Gea1gBWSq3Fb/+7gf9A6XIjK1uAXVZaH2EHIllgMkHenAtNDx6xALNa8EUzUotDQZTDAr4POF2yNO44SD3g5XIOVF4u1ruHjnZQ+MPDIdYrsV/E7Ox2+1niHyZdFU/8dYEST/tH3gV4tLtmshW17D9EOLFyTmHRKVTlJt6ddhYnex7KxrASSrPyVQXacbopkQkyQzUDEGQYrVjMrFry6Le7Opb2lXGUfW48gtqhIm8+N1t3E4pvmnhHJ12sxdovgik/mla6PrQKvo7QDhDVpgoeEJEmeP/aaoi0hYCROeCe0QnSL8b9Au2htMeSOag0y7KYltJutTgtyVziiHq+RksQnN9ei0hKx1wA4w6bE/895Mi1xwi2Hw5yVL0Wuulq9h14NDLuDQNZaAHY="}]};
+const SALT="ll0906|";
+// SHA-256 en JS puro (funciona también sin HTTPS)
+function sha(bytes){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+const l=bytes.length,pad=((l+9+63)>>6)<<6,m=new Uint8Array(pad);m.set(bytes);m[l]=0x80;const dv=new DataView(m.buffer);dv.setUint32(pad-4,(l*8)>>>0);dv.setUint32(pad-8,Math.floor(l*8/4294967296));
+const w=new Uint32Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));
+for(let o=0;o<pad;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+let [a,b,c,d,e,f,g,h]=H;
+for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+H=[H[0]+a,H[1]+b,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x>>>0)}
+const out=new Uint8Array(32),ov=new DataView(out.buffer);H.forEach((x,i)=>ov.setUint32(i*4,x));return out}
+const enc8=s=>new TextEncoder().encode(s);
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+const hh=s=>hex(sha(enc8(SALT+s)));
+function dec(b64,key){const data=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const ks=new Uint8Array(data.length+32);let n=0;for(let i=0;n<data.length;i++){ks.set(sha(enc8(SALT+key+"|"+i)),n);n+=32}
+const o=new Uint8Array(data.length);for(let i=0;i<data.length;i++)o[i]=data[i]^ks[i];return new TextDecoder().decode(o)}
+const $=id=>document.getElementById(id);
+const show=id=>["login","home","game"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+let solved=[]; // claves de respuestas correctas
+try{localStorage.removeItem("ll0906_s");sessionStorage.removeItem("ll0906_in")}catch(e){} // borra el progreso guardado por versiones anteriores
+function reset(){solved=[];$("f").reset();$("lerr").textContent="";["steps","log","cur"].forEach(i=>$(i).innerHTML="");$("out").classList.add("hide");show("login");window.scrollTo(0,0)}
+window.addEventListener("pageshow",e=>{if(e.persisted)reset()});
+$("f").addEventListener("submit",e=>{e.preventDefault();
+  if(hh("u|"+$("u").value.trim().toLowerCase())===D.u&&hh("p|"+$("p").value)===D.p){enter()}
+  else{$("lerr").textContent="Credenciales incorrectas. Revisa tu tarjeta de acceso.";$("f").classList.remove("shake");void $("f").offsetWidth;$("f").classList.add("shake")}});
+$("out").onclick=reset;
+function enter(){$("out").classList.remove("hide");solved=[];show("home")}
+$("start").onclick=()=>{show("game");render()};
+function keyOf(q,vals){return q.kind==="one"?`q${q.n}|${vals[0]}`:`q${q.n}|`+vals.join("|")}
+function render(){
+  const st=$("steps");st.innerHTML="";D.q.forEach((q,i)=>{const s=document.createElement("i");s.className=i<solved.length?"on":(i===solved.length?"cur":"");st.appendChild(s)});
+  const log=$("log");log.innerHTML="";
+  solved.forEach((vals,i)=>{const q=D.q[i];const t=dec(q.enc,keyOf(q,vals));
+    if(q.n<5){const d=document.createElement("div");d.className="card done";d.innerHTML=`<div class="qn">PREGUNTA ${q.n} · RESUELTA</div><div class="q" style="font-size:16px">${q.text}</div><div class="good"><b>✔ Correcto.</b>\n${t}</div><div class="good" style="background:var(--card);border-color:var(--navy)${q.n===3?";border-width:2px":""}">${q.n===3?"<b>📨 SOBRE SELLADO DESBLOQUEADO</b>\n":""}${q.after}</div>`;log.appendChild(d)}});
+  const cur=$("cur");cur.innerHTML="";
+  if(solved.length>=D.q.length){const q=D.q[4],t=dec(q.enc,keyOf(q,solved[4]));const d=document.createElement("div");d.className="card final";
+    d.innerHTML=`<div class="stamp" style="margin-bottom:12px">CASO RESUELTO</div>\n`+t.replace(/^(ANÁLISIS DEL CASO|ÚLTIMA HORA)$/gm,'<span class="big">$1</span>');cur.appendChild(d);window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});return}
+  const q=D.q[solved.length];const box=document.createElement("div");box.className="card";let hs="";
+  const selects=q.kind==="one"?[["Tu respuesta",q.options]]:q.parts;
+  selects.forEach(([lab,opts],k)=>{hs+=`<label for="s${k}">${lab}</label><select id="s${k}"><option value="">Elige una opción…</option>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`});
+  box.innerHTML=`<div class="qn">PREGUNTA ${q.n} DE 5</div><div class="q">${q.text}</div>${hs}<div class="err" id="err"></div><div class="row"><button class="btn" id="go" type="button" style="flex:1">Comprobar respuesta</button><button class="btn ghost" id="hb" type="button">Pedir pista</button></div><div class="hint hide" id="hint"></div>`;
+  cur.appendChild(box);
+  $("hb").onclick=()=>{$("hint").textContent=q.hint;$("hint").classList.remove("hide")};
+  $("go").onclick=()=>{const vals=selects.map((_,k)=>$("s"+k).value);const err=$("err");
+    if(vals.some(v=>!v)){err.textContent="Elige una opción en cada desplegable.";return}
+    let ok=false,msg="";
+    if(q.kind==="one"){ok=hh(`q${q.n}|${vals[0]}`)===q.hash;if(!ok)msg=(q.partial&&q.partial[vals[0]])||"Respuesta incorrecta. Revisad las pruebas y volved a intentarlo."}
+    else{const c=vals.filter((v,k)=>hh(`q${q.n}|${k}|${v}`)===q.hashes[k]).length;ok=c===3;if(!ok)msg=c===0?"Ninguna de las tres partes es correcta.":`Tenéis ${c} de 3 partes correctas. Seguid investigando.`}
+    if(!ok){err.textContent=msg;box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");return}
+    solved.push(vals);render();window.scrollTo({top:0,behavior:"smooth"})}}
+reset();
+</script>
+</body>
+</html>
