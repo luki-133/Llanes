@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de cerraduras · Procedimiento LL-0906</title>
+<meta name="claude:search" content="Página interactiva con el registro de las cerraduras electrónicas de una casa rural durante una noche. Se puede filtrar por persona, puerta y hora, y mover una barra de tiempo para ver el último movimiento de cada tarjeta. Aspecto de informe policial sobre papel color crema.">
+<style>
+:root{--bg:#f6f1e4;--ink:#1b2733;--grey:#6b6f75;--line:#d9d2bd;--card:#fffdf6;--navy:#1b2733;--red:#a01f1f;--green:#1f6b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#171c22;--ink:#e9e5d8;--grey:#9aa0a6;--line:#2c343d;--card:#1f262e;--navy:#0f1318}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header.top{background:var(--navy);color:#f3eede;padding:10px 16px;font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:50%;width:74px;height:74px;font-weight:800;font-size:9px;text-align:center;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);line-height:1.15;flex:none}
+.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 16px 6px;max-width:980px;margin:0 auto}
+h1{margin:0;font-size:22px}
+.sub{color:var(--grey);font-size:13px;margin-top:4px}
+main{max-width:980px;margin:0 auto;padding:0 12px 40px}
+nav.tabs{display:flex;gap:6px;margin:14px 0;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:0;padding:10px 12px;font:inherit;font-weight:600;color:var(--grey);border-bottom:3px solid transparent;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--navy)}
+.panel[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 10px 5px 6px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.chip[aria-pressed=true]{outline:2px solid var(--navy);outline-offset:1px}
+.dot{width:20px;height:20px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex:none}
+.c-Azul{background:#2f6fdc}.c-Naranja{background:#e8832a}.c-Verde{background:#2f9e56}.c-Morado{background:#8a4fd1}.c-Rojo{background:#d63c3c}.c-Amarillo{background:#f2b81d;color:#3a2e00}.c-Gris{background:#8b9096}.c-none{background:#555}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+select,input[type=search]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.count{color:var(--grey);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--grey);padding:8px 8px;background:rgba(0,0,0,.03)}
+td{padding:7px 8px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+td.n{color:var(--grey);font-size:12px}
+td.t{font-variant-numeric:tabular-nums;font-weight:600}
+.in{color:var(--green);font-weight:700}.out{color:#a4531f;font-weight:700}
+.man td{background:rgba(160,31,31,.06)}
+.sep td{background:var(--navy);color:#f3eede;font-weight:700;font-size:12px;letter-spacing:.05em;padding:7px 8px}
+.tag{font-size:12px;border-radius:5px;padding:2px 6px;border:1px solid var(--line);color:var(--grey);white-space:nowrap}
+.tag.m{border-color:var(--red);color:var(--red)}
+.who{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.hide-sm{}
+@media (max-width:600px){.hide-sm{display:none}td,th{padding:6px 5px;font-size:12.5px}}
+.slider{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;position:sticky;top:0;z-index:5}
+.slider output{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.slider input[type=range]{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:flex-start}
+.pc b{display:block}.pc small{color:var(--grey)}
+.glos{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.glos h3{margin:14px 0 6px;font-size:14px}.glos h3:first-child{margin-top:0}
+.note{font-size:13px;color:var(--grey);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.note li{margin:4px 0}
+footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--grey);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top"><span>POLICÍA LOCAL DE LLANES · PRUEBAS ELECTRÓNICAS</span><span>PROCEDIMIENTO LL-0906 · CONFIDENCIAL</span></header>
+<div class="hero">
+  <div>
+    <h1>Registro de cerraduras electrónicas</h1>
+    <div class="sub">Casa rural «La Güerta» · desde el sábado 5 de septiembre de 2026, 21:00, hasta la llegada de la Policía (domingo 6, 01:31)</div>
+  </div>
+  <div class="stamp" aria-hidden="true">PRUEBA<br>RETENIDA<br>N.º 27</div>
+</div>
+<main>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="reg">Registro</button>
+  <button role="tab" aria-selected="false" data-tab="tiempo">Línea de tiempo</button>
+  <button role="tab" aria-selected="false" data-tab="glos">Tarjetas y puertas</button>
+</nav>
+
+<section class="panel" id="p-reg">
+  <div class="chips" id="chips" aria-label="Filtrar por tarjeta"></div>
+  <div class="row">
+    <select id="fdoor" aria-label="Puerta"><option value="">Todas las puertas</option></select>
+    <select id="fdir" aria-label="Sentido"><option value="">Todos los recorridos</option></select>
+    <label class="count">Desde <input type="time" id="tfrom" value="21:00"></label>
+    <label class="count">Hasta <input type="time" id="tto" value="01:35"></label>
+    <button class="chip" id="reset" type="button">Quitar filtros</button>
+    <span class="count" id="count"></span>
+  </div>
+  <table>
+    <thead><tr><th>Nº</th><th>Hora</th><th>Puerta</th><th>Recorrido</th><th>Tarjeta</th><th class="hide-sm">Resultado</th></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <ul class="note">
+    <li>Registro íntegro del periodo solicitado, sin huecos ni manipulaciones del sistema.</li>
+    <li>Las tarjetas se corresponden con la hoja de entrega de la propiedad firmada por la titular (prueba n.º 26).</li>
+    <li>Las puertas de las habitaciones y de los baños no están conectadas al hub y no figuran en el registro.</li>
+    <li>Las aperturas sin tarjeta corresponden al pulsador interior de la puerta principal.</li>
+  </ul>
+</section>
+
+<section class="panel" id="p-tiempo" hidden>
+  <div class="slider">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px"><span class="count" id="dayl"></span><output id="tout"></output></div>
+    <input type="range" id="trange" aria-label="Hora" min="1260" max="1535" step="1" value="1380">
+    <div class="count">Muestra el último movimiento registrado de cada tarjeta hasta esa hora. Una tarjeta sin movimientos aún no ha pasado por ninguna cerradura.</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="panel" id="p-glos" hidden>
+  <div class="glos">
+    <h3>Cerraduras</h3>
+    <div>1 · Entrada principal (calle ↔ casa)<br>2 · Escaleras (planta baja ↔ alta)<br>3 · Terraza (salón ↔ terraza)<br>4 · Jardín (terraza ↔ jardín)<br>5 · Cocina (casa ↔ cocina)<br><small>La terraza tiene dos cerraduras: una hacia el salón y otra hacia el jardín. Para ir del salón al jardín hay que pasar por las dos.</small></div>
+    <h3>Tarjetas por habitación</h3>
+    <div id="glosa"></div>
+  </div>
+</section>
+</main>
+<footer><span>R. Menéndez · Unidad de informática forense</span><span>Juego de misterio personalizado · todos los hechos y personajes son ficticios</span></footer>
+
+<script>
+const EV = [["21:04:12", "ENTRADA PRINCIPAL", "ENTRADA", "V1", "OK"], ["21:04:16", "ENTRADA PRINCIPAL", "ENTRADA", "V2", "OK"], ["21:11:30", "ESCALERAS", "ENTRADA", "4B", "OK"], ["21:14:05", "ESCALERAS", "SALIDA", "4B", "OK"], ["21:19:42", "COCINA", "ENTRADA", "3B", "OK"], ["21:19:51", "COCINA", "ENTRADA", "3A", "OK"], ["21:23:10", "COCINA", "SALIDA", "3A", "OK"], ["21:23:18", "COCINA", "SALIDA", "3B", "OK"], ["21:36:20", "TERRAZA", "SALIDA", "5B", "OK"], ["21:36:27", "TERRAZA", "SALIDA", "5A", "OK"], ["21:41:55", "TERRAZA", "ENTRADA", "5A", "OK"], ["21:42:03", "TERRAZA", "ENTRADA", "5B", "OK"], ["21:48:30", "ESCALERAS", "ENTRADA", "1B", "OK"], ["21:50:10", "ESCALERAS", "SALIDA", "1B", "OK"], ["22:02:15", "COCINA", "ENTRADA", "4A", "OK"], ["22:02:24", "COCINA", "ENTRADA", "4B", "OK"], ["22:11:40", "COCINA", "SALIDA", "4B", "OK"], ["22:11:48", "COCINA", "SALIDA", "4A", "OK"], ["22:26:05", "TERRAZA", "SALIDA", "1A", "OK"], ["22:31:40", "TERRAZA", "ENTRADA", "1A", "OK"], ["22:34:12", "ESCALERAS", "ENTRADA", "2A", "OK"], ["22:36:30", "ESCALERAS", "SALIDA", "2A", "OK"], ["22:44:50", "ESCALERAS", "ENTRADA", "3B", "OK"], ["22:47:20", "ESCALERAS", "SALIDA", "3B", "OK"], ["23:07:44", "COCINA", "ENTRADA", "6A", "OK"], ["23:08:12", "COCINA", "ENTRADA", "6B", "OK"], ["23:09:30", "COCINA", "ENTRADA", "1B", "OK"], ["23:09:41", "COCINA", "ENTRADA", "2A", "OK"], ["23:13:50", "COCINA", "SALIDA", "6A", "OK"], ["23:14:02", "COCINA", "SALIDA", "6B", "OK"], ["23:15:55", "COCINA", "SALIDA", "2A", "OK"], ["23:16:03", "COCINA", "SALIDA", "1B", "OK"], ["23:20:40", "TERRAZA", "SALIDA", "5B", "OK"], ["23:24:15", "TERRAZA", "ENTRADA", "5B", "OK"], ["23:39:40", "ESCALERAS", "ENTRADA", "6B", "OK"], ["23:41:20", "ESCALERAS", "SALIDA", "6B", "OK"], ["00:00:22", "ENTRADA PRINCIPAL", "SALIDA", "V1", "OK"], ["00:00:26", "ENTRADA PRINCIPAL", "SALIDA", "V2", "OK"], ["00:08:15", "ENTRADA PRINCIPAL", "SALIDA", "3A", "OK"], ["00:08:19", "ENTRADA PRINCIPAL", "SALIDA", "3B", "OK"], ["00:10:05", "ESCALERAS", "ENTRADA", "4A", "OK"], ["00:10:09", "ESCALERAS", "ENTRADA", "4B", "OK"], ["00:10:44", "ESCALERAS", "ENTRADA", "1B", "OK"], ["00:12:18", "COCINA", "ENTRADA", "2A", "OK"], ["00:13:31", "COCINA", "SALIDA", "2A", "OK"], ["00:13:56", "TERRAZA", "SALIDA", "2A", "OK"], ["00:14:12", "JARDÍN", "SALIDA", "2A", "OK"], ["00:14:20", "ESCALERAS", "ENTRADA", "6A", "OK"], ["00:14:26", "ESCALERAS", "ENTRADA", "6B", "OK"], ["00:21:50", "ESCALERAS", "SALIDA", "6A", "OK"], ["00:21:55", "ESCALERAS", "SALIDA", "6B", "OK"], ["00:22:40", "COCINA", "ENTRADA", "6A", "OK"], ["00:22:44", "COCINA", "ENTRADA", "6B", "OK"], ["00:27:50", "COCINA", "SALIDA", "6B", "OK"], ["00:28:40", "ESCALERAS", "ENTRADA", "6B", "OK"], ["00:31:10", "COCINA", "SALIDA", "6A", "OK"], ["00:31:58", "ESCALERAS", "ENTRADA", "6A", "OK"], ["00:33:48", "JARDÍN", "ENTRADA", "2A", "OK"], ["00:34:05", "COCINA", "ENTRADA", "5A", "OK"], ["00:34:09", "COCINA", "ENTRADA", "5B", "OK"], ["00:34:56", "TERRAZA", "ENTRADA", "2A", "OK"], ["00:35:02", "COCINA", "SALIDA", "5A", "OK"], ["00:35:07", "COCINA", "SALIDA", "5B", "OK"], ["00:36:20", "ESCALERAS", "SALIDA", "6A", "OK"], ["00:36:25", "ESCALERAS", "SALIDA", "6B", "OK"], ["01:00:35", "TERRAZA", "SALIDA", "1A", "OK"], ["01:01:05", "ESCALERAS", "ENTRADA", "6A", "OK"], ["01:01:12", "ESCALERAS", "ENTRADA", "6B", "OK"], ["01:02:10", "TERRAZA", "SALIDA", "5A", "OK"], ["01:02:18", "TERRAZA", "SALIDA", "5B", "OK"], ["01:02:41", "JARDÍN", "SALIDA", "5A", "OK"], ["01:02:46", "JARDÍN", "SALIDA", "5B", "OK"], ["01:03:20", "ESCALERAS", "ENTRADA", "2A", "OK"], ["01:09:18", "ENTRADA PRINCIPAL", "ENTRADA", "3A", "OK"], ["01:09:22", "ENTRADA PRINCIPAL", "ENTRADA", "3B", "OK"], ["01:09:51", "TERRAZA", "SALIDA", "3A", "OK"], ["01:15:02", "ESCALERAS", "ENTRADA", "3B", "OK"], ["01:15:58", "ESCALERAS", "SALIDA", "4A", "OK"], ["01:16:01", "ESCALERAS", "SALIDA", "4B", "OK"], ["01:16:06", "ESCALERAS", "SALIDA", "1B", "OK"], ["01:16:10", "ESCALERAS", "SALIDA", "6A", "OK"], ["01:16:13", "ESCALERAS", "SALIDA", "6B", "OK"], ["01:16:20", "ESCALERAS", "SALIDA", "2A", "OK"], ["01:16:36", "ESCALERAS", "SALIDA", "3B", "OK"], ["01:16:55", "JARDÍN", "ENTRADA", "5A", "OK"], ["01:17:02", "JARDÍN", "ENTRADA", "5B", "OK"], ["01:17:31", "TERRAZA", "ENTRADA", "5A", "OK"], ["01:17:38", "TERRAZA", "ENTRADA", "5B", "OK"], ["01:19:08", "ENTRADA PRINCIPAL", "SALIDA", "—", "APERTURA MANUAL"], ["01:26:40", "ENTRADA PRINCIPAL", "ENTRADA", "—", "APERTURA MANUAL"], ["01:31:12", "ENTRADA PRINCIPAL", "ENTRADA", "—", "APERTURA MANUAL"]];
+const OWN = {"1A":["Paula","Azul","Hab. 1"],"1B":["Alberto","Azul","Hab. 1"],"2A":["Marijose","Naranja","Hab. 2"],"3A":["Diego (hermano)","Verde","Hab. 3"],"3B":["María","Verde","Hab. 3"],"4A":["Tamara","Morado","Hab. 4"],"4B":["Laura","Morado","Hab. 4"],"5A":["Natalia","Rojo","Hab. 5"],"5B":["Víctor","Rojo","Hab. 5"],"6A":["Sebas","Amarillo","Hab. 6"],"6B":["Silvia","Amarillo","Hab. 6"],"V1":["Diego (padre)","Gris","Visitas"],"V2":["Rocío","Gris","Visitas"]};
+const ROUTE={"ENTRADA PRINCIPAL":["Calle → Casa","Casa → Calle"],"ESCALERAS":["Planta baja → Alta","Planta alta → Baja"],"COCINA":["Casa → Cocina","Cocina → Casa"],"TERRAZA":["Terraza → Salón","Salón → Terraza"],"JARDÍN":["Jardín → Terraza","Terraza → Jardín"]};
+const route=e=>ROUTE[e.door][e.dir==="ENTRADA"?0:1];
+const toMin=t=>{const [h,m,s]=t.split(":").map(Number);let x=h*60+m+s/60;if(h<12)x+=1440;return x};
+const hhmm=x=>{x=Math.floor(x%1440);return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
+const E=EV.map((e,i)=>({n:i+1,t:e[0],m:toMin(e[0]),door:e[1],dir:e[2],card:e[3],res:e[4]}));
+const sel=new Set();
+const $=id=>document.getElementById(id);
+const badge=k=>k==="—"?'<span class="dot c-none">—</span>':`<span class="dot c-${OWN[k][1]}">${k}</span>`;
+// chips
+const chips=$("chips");
+Object.keys(OWN).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed","false");b.dataset.k=k;b.innerHTML=badge(k)+OWN[k][0];b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));render()};chips.appendChild(b)});
+const doors=[...new Set(E.map(e=>e.door))];doors.forEach(d=>{const o=document.createElement("option");o.textContent=d;$("fdoor").appendChild(o)});
+[...new Set(E.map(route))].forEach(r=>{const o=document.createElement("option");o.textContent=r;$("fdir").appendChild(o)});
+function render(){
+  const door=$("fdoor").value,dir=$("fdir").value,f=$("tfrom").value,t=$("tto").value;
+  const mf=f?toMin(f+":00"):0,mt=t?toMin(t+":59"):9999;
+  const rows=E.filter(e=>(!sel.size||sel.has(e.card))&&(!door||e.door===door)&&(!dir||route(e)===dir)&&e.m>=mf-.001&&e.m<=mt);
+  let h="",lastDay="";
+  rows.forEach(e=>{const day=e.m>=1440||e.m<720?"DOMINGO 6 DE SEPTIEMBRE DE 2026":"SÁBADO 5 DE SEPTIEMBRE DE 2026";
+    if(day!==lastDay){h+=`<tr class="sep"><td colspan="6">${day}</td></tr>`;lastDay=day}
+    const man=e.res==="APERTURA MANUAL",nm=e.card==="—"?"Sin tarjeta":OWN[e.card][0];
+    h+=`<tr class="${man?"man":""}"><td class="n">${String(e.n).padStart(3,"0")}</td><td class="t">${e.t}</td><td>${e.door}</td><td class="${e.dir==="ENTRADA"?"in":"out"}">${route(e)}</td><td><span class="who">${badge(e.card)}<span>${e.card==="—"?"Sin tarjeta":nm}</span></span></td><td class="hide-sm"><span class="tag ${man?"m":""}">${man?"Apertura manual":"Permitido"}</span></td></tr>`});
+  $("body").innerHTML=h||'<tr><td colspan="6" style="text-align:center;color:var(--grey);padding:18px">Ningún movimiento con estos filtros</td></tr>';
+  $("count").textContent=rows.length+" de "+E.length+" eventos";
+}
+["fdoor","fdir","tfrom","tto"].forEach(i=>$(i).addEventListener("input",render));
+$("reset").onclick=()=>{sel.clear();document.querySelectorAll(".chip[data-k]").forEach(b=>b.setAttribute("aria-pressed","false"));$("fdoor").value="";$("fdir").value="";$("tfrom").value="21:00";$("tto").value="01:35";render()};
+// línea de tiempo
+function tl(){
+  const x=+$("trange").value;$("tout").textContent=hhmm(x);$("dayl").textContent=x>=1440?"Domingo 6 de septiembre":"Sábado 5 de septiembre";
+  let h="";
+  Object.keys(OWN).forEach(k=>{
+    const last=[...E].filter(e=>e.card===k&&e.m<=x+.99).pop();
+    const txt=last?`${route(last)} <small>(${last.t})</small>`:"<small>Sin movimientos aún</small>";
+    h+=`<div class="pc">${badge(k)}<div><b>${OWN[k][0]}</b><small>${OWN[k][2]}</small><div>${txt}</div></div></div>`});
+  $("grid").innerHTML=h;
+}
+$("trange").addEventListener("input",tl);
+// glosario
+(function(){const g={};Object.keys(OWN).forEach(k=>{(g[OWN[k][2]+"|"+OWN[k][1]]=g[OWN[k][2]+"|"+OWN[k][1]]||[]).push(k)});
+  $("glosa").innerHTML=Object.entries(g).map(([hk,ks])=>{const [hab,col]=hk.split("|");return `<div class="row" style="margin:6px 0"><b style="min-width:70px">${hab}</b><span class="count" style="min-width:70px">${col}</span>${ks.map(k=>`<span class="who">${badge(k)} ${OWN[k][0]}</span>`).join(" &nbsp; ")}</div>`}).join("")})();
+// pestañas
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["reg","tiempo","glos"].forEach(p=>$("p-"+p).hidden=p!==b.dataset.tab)});
+render();tl();
+</script>
+</body>
+</html>
